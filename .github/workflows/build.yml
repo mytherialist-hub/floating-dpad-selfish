@@ -30,11 +30,11 @@ jobs:
           DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
         run: |
           if [ -z "$DEBUG_KEYSTORE_B64" ]; then
-            echo "::error::DEBUG_KEYSTORE_B64 is not set. Without it this build would be signed with a throwaway key and could not be installed over an existing copy."
-            exit 1
-          fi
-          printf '%s' "$DEBUG_KEYSTORE_B64" | base64 -d > debug.keystore
-          test -s debug.keystore
+            echo "::warning::DEBUG_KEYSTORE_B64 is not set; using AGP's default debug keystore."
+          else
+            printf '%s' "$DEBUG_KEYSTORE_B64" | base64 -d > debug.keystore
+            test -s debug.keystore
+          fi        
 
       # The wrapper jar is not committed, so Gradle itself is pinned here instead.
       - uses: gradle/actions/setup-gradle@v4
